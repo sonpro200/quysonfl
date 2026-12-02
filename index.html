@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#111827">
+  <title>BoardLab — Repair Knowledge Base</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand-mark" href="#" aria-label="BoardLab home"><span class="brand-icon">B</span><span>Board<span class="brand-accent">Lab</span><small data-i18n="subtitle">Board-level repair workbench</small></span></a>
+    <div class="header-actions">
+      <label class="sr-only" for="languageSelect" data-i18n="language">Language</label>
+      <select id="languageSelect" class="compact-select" aria-label="Language"><option value="vi">VI</option><option value="en">EN</option></select>
+      <button class="icon-button" id="themeToggle" type="button" data-i18n-title="toggleTheme" title="Toggle theme">☼ <span data-i18n="theme">Theme</span></button>
+      <button class="button button-quiet" id="openAiSettings" type="button">⚙ <span data-i18n="aiSettings">AI Settings</span></button>
+      <button class="button button-quiet" id="exportButton" type="button" data-i18n="export">Export JSON</button>
+      <button class="button button-quiet" id="importButton" type="button" data-i18n="import">Import JSON</button>
+      <button class="button button-danger-quiet" id="resetButton" type="button" data-i18n="resetSamples">Reset Samples</button>
+      <input id="importFile" type="file" accept="application/json,.json" hidden>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <section class="welcome-row">
+      <div><p class="eyebrow" data-i18n="workspaceLabel">REPAIR INTELLIGENCE WORKSPACE</p><h1 data-i18n="headline">Board-level repair, made searchable.</h1><p class="welcome-copy" data-i18n="intro">Repair references, panic-log triage and warranty tracking in one local-first workbench.</p></div>
+      <div class="search-wrap"><span aria-hidden="true">⌕</span><input id="globalSearchInput" type="search" autocomplete="off" data-i18n-placeholder="searchPlaceholder" placeholder="Search symptoms, model, rail or panic token…"><kbd>/</kbd></div>
+    </section>
+
+    <section class="stats-grid" aria-label="Workspace statistics">
+      <article class="stat-card"><span class="stat-icon">▤</span><div><span class="stat-label" data-i18n="totalCases">Repair cases</span><strong id="caseCount">—</strong></div></article>
+      <article class="stat-card"><span class="stat-icon">⌁</span><div><span class="stat-label" data-i18n="brands">Device families</span><strong id="brandCount">—</strong></div></article>
+      <article class="stat-card"><span class="stat-icon">◷</span><div><span class="stat-label" data-i18n="activeWarranties">Active warranties</span><strong id="warrantyCount">—</strong></div></article>
+      <article class="stat-card"><span class="stat-icon">✦</span><div><span class="stat-label" data-i18n="aiProvider">Research provider</span><strong id="providerLabel">Gemini</strong></div></article>
+    </section>
+
+    <nav class="tabs" aria-label="Main sections">
+      <button class="tab active" type="button" data-tab="cases">▤ <span data-i18n="cases">Repair Cases</span></button>
+      <button class="tab" type="button" data-tab="panic">⌁ <span data-i18n="panicAnalyzer">Panic Analyzer</span></button>
+      <button class="tab" type="button" data-tab="warranty">◷ <span data-i18n="warranty">IMEI Warranty</span></button>
+    </nav>
+
+    <section class="tab-panel active" id="panel-cases">
+      <div class="section-toolbar">
+        <div><h2 data-i18n="caseLibrary">Case library</h2><p id="resultsSummary" class="muted"></p></div>
+        <div class="toolbar-actions">
+          <select id="brandFilter" aria-label="Filter by brand"><option value="" data-i18n="allBrands">All device families</option></select>
+          <select id="categoryFilter" aria-label="Filter by category"><option value="" data-i18n="allCategories">All categories</option></select>
+          <button class="button button-primary" id="manualResearchButton" type="button">✦ <span data-i18n="manualResearch">AI Auto-Research &amp; Save</span></button>
+        </div>
+      </div>
+      <div id="caseGrid" class="case-grid"></div>
+      <div id="emptyCases" class="empty-state" hidden><span>⌕</span><h3 data-i18n="noCases">No matching repair cases</h3><p data-i18n="noCasesHint">Try another search or ask AI to research this topic.</p><button class="button button-primary" id="emptyResearchButton" type="button" data-i18n="researchTopic">Research this topic</button></div>
+    </section>
+
+    <section class="tab-panel" id="panel-panic" hidden>
+      <div class="section-toolbar"><div><h2 data-i18n="panicTitle">iPhone panic-log analyzer</h2><p class="muted" data-i18n="panicDescription">Paste panic-full text or load an .ips file to identify likely hardware causes.</p></div></div>
+      <div class="panic-layout">
+        <article class="surface panic-input-panel">
+          <label for="panicInput" class="field-label" data-i18n="panicLogLabel">Panic log / panic-full text</label>
+          <textarea id="panicInput" rows="13" data-i18n-placeholder="panicPlaceholder" placeholder="Paste the .ips / panic-full log here…"></textarea>
+          <div class="panic-actions"><label class="button button-quiet file-label" for="panicFile">↑ <span data-i18n="loadIps">Load .ips file</span></label><input id="panicFile" type="file" accept=".ips,.txt,application/json" hidden><button class="button button-primary" id="analyzePanicButton" type="button" data-i18n="analyzeLog">Analyze log</button><button class="button button-ai" id="panicResearchButton" type="button">✦ <span data-i18n="askAiFromLog">Ask AI &amp; Auto-Save From Log</span></button></div>
+        </article>
+        <article class="surface panic-results"><div class="result-heading"><span class="result-mark">⌁</span><div><h3 data-i18n="analysisResults">Analysis results</h3><p class="muted" data-i18n="panicResultsHint">Matched rules and hardware tokens appear here.</p></div></div><div id="panicResults" class="results-content"><div class="placeholder-state" data-i18n="awaitingLog">Awaiting a panic log.</div></div></article>
+      </div>
+    </section>
+
+    <section class="tab-panel" id="panel-warranty" hidden>
+      <div class="section-toolbar"><div><h2 data-i18n="warrantyTitle">IMEI warranty register</h2><p class="muted" data-i18n="warrantyDescription">Track repair coverage locally. Avoid storing unnecessary customer information.</p></div></div>
+      <div class="warranty-layout">
+        <form class="surface warranty-form" id="warrantyForm">
+          <h3 data-i18n="newWarranty">Add warranty record</h3>
+          <div class="duplicate-alert" id="duplicateAlert" role="status" hidden></div>
+          <div class="form-grid">
+            <label class="field"><span data-i18n="imeiSerial">IMEI / Serial</span><input name="imei" required maxlength="64" autocomplete="off" data-i18n-placeholder="imeiPlaceholder" placeholder="IMEI or serial number"></label>
+            <label class="field"><span data-i18n="deviceModel">Device Model</span><input name="model" required maxlength="100" data-i18n-placeholder="modelPlaceholder" placeholder="iPhone 14 Pro"></label>
+            <label class="field"><span data-i18n="customerPhone">Customer / Phone</span><input name="customer" maxlength="120" data-i18n-placeholder="customerPlaceholder" placeholder="Name or contact"></label>
+            <label class="field"><span data-i18n="repairDate">Repair Date</span><input name="repairDate" type="date" required></label>
+            <label class="field"><span data-i18n="repairService">Repair Service</span><input name="service" required maxlength="160" data-i18n-placeholder="servicePlaceholder" placeholder="Board repair / charging"></label>
+            <label class="field"><span data-i18n="warrantyPeriod">Warranty Period</span><span class="period-control"><input name="period" type="number" min="1" max="3650" value="30" required><span data-i18n="days">days</span></span></label>
+            <label class="field full-field"><span data-i18n="technicianNotes">Technician Notes</span><textarea name="notes" rows="3" maxlength="1200"></textarea></label>
+          </div>
+          <div class="period-chips" aria-label="Warranty period presets"><button type="button" data-period="7">7</button><button type="button" data-period="30">30</button><button type="button" data-period="90">90</button><button type="button" data-period="180">180</button><button type="button" data-period="365">365</button><span data-i18n="days">days</span></div>
+          <button class="button button-primary full-button" type="submit" data-i18n="saveWarranty">Save warranty</button>
+        </form>
+        <section class="surface warranty-list-panel">
+          <div class="warranty-list-heading"><h3 data-i18n="warrantyRecords">Warranty records</h3><select id="warrantyFilter" aria-label="Filter warranty records"><option value="ALL" data-i18n="statusAll">All statuses</option><option value="active" data-i18n="statusActive">Active</option><option value="expiring" data-i18n="statusExpiring">Expiring ≤ 7 days</option><option value="expired" data-i18n="statusExpired">Expired</option></select></div>
+          <div id="warrantyList" class="warranty-list"></div>
+        </section>
+      </div>
+    </section>
+    <footer><span data-i18n="localStorageNote">Your repair data is stored in this browser.</span><span>BoardLab <span id="dbStatus">•</span></span></footer>
+  </main>
+
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="false"></div>
+
+  <dialog id="caseDetailModal" class="modal case-modal"><div class="modal-head"><div><p class="eyebrow" data-i18n="caseDetail">REPAIR CASE DETAIL</p><h2 id="detailTitle"></h2></div><button class="icon-button close-modal" type="button" aria-label="Close">✕</button></div><div id="detailContent" class="modal-body"></div></dialog>
+
+  <dialog id="aiSettingsModal" class="modal settings-modal"><form id="aiSettingsForm" method="dialog"><div class="modal-head"><div><p class="eyebrow" data-i18n="configuration">CONFIGURATION</p><h2 data-i18n="aiSettings">AI Settings</h2></div><button class="icon-button close-modal" type="button" aria-label="Close">✕</button></div><div class="modal-body">
+    <label class="field"><span data-i18n="provider">Provider</span><select id="aiProvider" name="provider"><option value="gemini">Google Gemini API</option><option value="openai">OpenAI API</option></select></label>
+    <label class="field"><span data-i18n="modelName">Model Name</span><input id="aiModel" name="model" type="text" required autocomplete="off" spellcheck="false"></label>
+    <label class="field"><span data-i18n="apiKey">API Key</span><input id="aiKey" name="apiKey" type="password" autocomplete="new-password" data-i18n-placeholder="apiKeyPlaceholder" placeholder="Stored only in this browser"></label>
+    <label class="check-row"><input id="autoSearchOnMiss" type="checkbox"><span><strong data-i18n="autoSearch">Auto-search on miss</strong><small data-i18n="autoSearchHelp">Research after an 8+ character search has no local matches.</small></span></label>
+    <label class="check-row"><input id="autoSave" type="checkbox"><span><strong data-i18n="autoSave">Auto-save AI research</strong><small data-i18n="autoSaveHelp">Save generated repair references immediately.</small></span></label>
+    <label class="check-row"><input id="autoUpdateExisting" type="checkbox"><span><strong data-i18n="autoUpdate">Update matching cases</strong><small data-i18n="autoUpdateHelp">Merge models and append AI notes to a matching case.</small></span></label>
+    <p class="privacy-note" data-i18n="apiPrivacy">Your key and prompts are sent directly to the selected provider when you use AI features.</p>
+  </div><div class="modal-actions"><button class="button button-quiet close-modal" type="button" data-i18n="cancel">Cancel</button><button class="button button-primary" type="submit" data-i18n="saveSettings">Save settings</button></div></form></dialog>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
