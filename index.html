@@ -1,0 +1,382 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f8f4">
+  <title>quysonfl — Thiết kế banner hoa tươi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Charm:wght@400;700&family=Dancing+Script:wght@500;600;700&family=Great+Vibes&family=Lora:wght@400;500;600;700&family=Montserrat:wght@400;500;600;700&family=Oswald:wght@400;500;600&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;500;600;700&family=Roboto:wght@400;500;600;700&family=Open+Sans:wght@400;500;600;700&family=Source+Sans+3:wght@400;500;600;700&family=Nunito:wght@400;500;600;700&family=Raleway:wght@400;500;600;700&family=Poppins:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Manrope:wght@400;500;600;700&family=DM+Sans:wght@400;500;600;700&family=Quicksand:wght@400;500;600;700&family=Comfortaa:wght@400;500;600;700&family=Cabin:wght@400;500;600;700&family=Fira+Sans:wght@400;500;600;700&family=Fira+Sans+Condensed:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;500;600;700&family=Merriweather:wght@400;500;600;700&family=Cormorant+Garamond:wght@400;500;600;700&family=Bodoni+Moda:wght@400;500;600;700&family=Abril+Fatface&family=Prata&family=Cinzel:wght@400;500;600;700&family=Libre+Baskerville:wght@400;700&family=Crimson+Text:wght@400;600;700&family=EB+Garamond:wght@400;500;600;700&family=Spectral:wght@400;500;600;700&family=Roboto+Slab:wght@400;500;600;700&family=Urbanist:wght@400;500;600;700&family=Sora:wght@400;500;600;700&family=Mulish:wght@400;500;600;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="contributionNotice" class="contribution-notice" hidden role="status" aria-live="polite">
+    <span id="contributionNoticeText"></span>
+    <a href="#contributeSample">Xem đóng góp</a>
+  </div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="quysonfl">
+      <svg class="brand-logo" viewBox="0 0 52 52" role="img" aria-label="Logo Quý Sơn Flower">
+        <path d="M26 43C10 34 12 16 26 7c14 9 16 27 0 36Z" fill="none" stroke="currentColor" stroke-width="2"/>
+        <path d="M26 41V17m0 16c-6-7-10-8-15-8m15 4c5-6 10-8 15-8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+        <circle cx="26" cy="15" r="2.2" fill="currentColor"/>
+      </svg>
+      <span class="brand-name">Quý Sơn Flower</span>
+      <span class="brand-divider"></span>
+      <span class="web-name">quysonfl</span>
+    </a>
+    <div class="topbar-right">
+      <span id="saveStatus" class="save-status"><i></i> Đã lưu</span>
+      <button id="undoButton" class="button button-light" title="Hoàn tác (Ctrl+Z)" aria-label="Hoàn tác">↶ <span>Hoàn tác</span></button>
+      <button id="redoButton" class="button button-light" title="Làm lại (Ctrl+Y)" aria-label="Làm lại">↷ <span>Làm lại</span></button>
+      <button id="toggleInspectorButton" class="button button-light">Thu gọn bảng sửa</button>
+      <button id="exportButton" class="button button-primary">Tải file in</button>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <section class="quick-start" aria-labelledby="pageTitle">
+      <div class="page-heading">
+        <div>
+          <p class="eyebrow">STUDIO THIẾT KẾ HOA TƯƠI</p>
+          <h1 id="pageTitle">Tạo banner thật nhanh</h1>
+          <p class="page-intro">Nhập lời chúc, chọn kích thước — quysonfl chuẩn bị sẵn bốn mẫu cho bạn.</p>
+        </div>
+        <span class="step-badge"><span>1</span> Nhập nội dung <b>→</b> <span>2</span> Chọn mẫu <b>→</b> <span>3</span> Tải file</span>
+      </div>
+      <div class="quick-form">
+        <div class="message-fields">
+          <label class="input-block input-main" for="mainTextInput">
+            <span>Nội dung chính trên banner</span>
+            <input id="mainTextInput" type="text" value="KHAI TRƯƠNG HỒNG PHÁT" maxlength="80" placeholder="Ví dụ: Chúc mừng khai trương">
+          </label>
+          <label class="input-block input-sub" for="subTextInput">
+            <span>Lời chúc hoặc tên người gửi <em>Không bắt buộc</em></span>
+            <input id="subTextInput" type="text" value="Kính chúc Quý khách làm ăn phát đạt" maxlength="100" placeholder="Nhập lời chúc / người gửi">
+          </label>
+        </div>
+        <div class="dimension-fields">
+          <div class="dimension-title">Kích thước in <span>(cm)</span></div>
+          <div class="dimension-inputs">
+            <label for="widthInput"><span>Dài</span><input id="widthInput" type="number" min="5" max="300" step="0.5" value="35"></label>
+            <b>×</b>
+            <label for="heightInput"><span>Rộng</span><input id="heightInput" type="number" min="5" max="300" step="0.5" value="15"></label>
+          </div>
+          <div class="preset-control" aria-label="Kích thước nhanh">
+            <button type="button" data-size="30,14">30 × 14</button>
+            <button type="button" data-size="35,15">35 × 15</button>
+            <button type="button" data-size="40,18">40 × 18</button>
+          </div>
+        </div>
+        <button id="generateButton" class="button button-create"><span>✦</span> Tạo 4 mẫu <kbd>Enter</kbd></button>
+      </div>
+    </section>
+
+    <div id="workbench" class="workbench">
+      <section class="preview-area" aria-labelledby="previewTitle">
+        <div class="section-heading">
+          <div>
+            <h2 id="previewTitle">Chọn mẫu bạn thích</h2>
+            <p id="variantLabel">Bốn cách phối màu và khung viền, sẵn sàng để in.</p>
+          </div>
+          <button id="refreshButton" class="button button-light refresh-button">↻ <span>Tạo lại 4 mẫu</span></button>
+        </div>
+        <div id="previewGrid" class="preview-grid" aria-label="Bốn bản xem trước"></div>
+        <div class="bottom-hint"><span class="hint-check">✓</span> Kích thước được giữ chính xác khi xuất file in.</div>
+      </section>
+
+      <aside class="inspector" aria-label="Tùy chỉnh mẫu">
+        <div class="inspector-heading">
+          <div>
+            <p class="eyebrow">ĐANG CHỌN</p>
+            <h2 id="activeVariantName">Mẫu 01 · Tươi sáng</h2>
+          </div>
+          <button id="quickSvgButton" class="button button-primary button-small">Tải mẫu này</button>
+        </div>
+        <div id="selectedPreview" class="selected-preview">
+          <div id="focusActionBar" class="focus-action-bar" hidden>
+            <div class="focus-action-group">
+              <button id="exitFocusModeButton" class="focus-action focus-exit" type="button" aria-label="Thoát chế độ tập trung">↙ <span>Thoát</span></button>
+              <button id="focusUndoButton" class="focus-action focus-undo" type="button" aria-label="Hoàn tác" title="Hoàn tác">↶ <span>Hoàn tác</span></button>
+              <button id="focusRedoButton" class="focus-action focus-redo" type="button" aria-label="Làm lại" title="Làm lại">↷ <span>Làm lại</span></button>
+            </div>
+            <div class="focus-action-group">
+              <span id="focusModeLabel" class="focus-mode-label"></span>
+              <button id="focusFullscreenButton" class="focus-action focus-zoom" type="button" aria-label="Phóng to mẫu toàn màn hình">⛶ <span>Phóng to</span></button>
+              <button id="focusExportButton" class="focus-action focus-export" type="button">↓ <span>Tải mẫu</span></button>
+            </div>
+          </div>
+          <button id="fullscreenPreviewButton" class="preview-fullscreen-button" type="button" aria-label="Phóng to mẫu đang chọn toàn màn hình">⛶ <span>Toàn màn hình</span></button>
+          <div id="designStage" class="design-stage" aria-label="Xem trước mẫu đang chọn" title="Trong chế độ tập trung: lăn chuột để phóng to hoặc thu nhỏ, nhấp đúp để thoát."></div>
+          <span id="canvasDimensions" class="dimension-badge">35 × 15 cm</span>
+        </div>
+
+        <section class="editor-controls" aria-labelledby="editTitle">
+          <div class="focus-tools focus-text-tools" aria-label="Công cụ chỉnh chữ">
+            <h3 id="editTitle">Chỉnh chữ trên mẫu</h3>
+            <label class="control-label" for="textTarget">Chọn dòng chữ muốn sửa</label>
+            <select id="textTarget" class="large-select">
+              <option value="main">Nội dung chính</option>
+              <option value="subtitle">Lời chúc / người gửi</option>
+            </select>
+            <label class="control-label" for="propertyTextInput">Nội dung</label>
+            <textarea id="propertyTextInput" class="large-textarea" rows="2"></textarea>
+            <div class="text-format-controls">
+              <label class="control-label">Định dạng chữ</label>
+              <div class="text-style-actions" aria-label="Định dạng chữ">
+                <button id="boldTextButton" type="button" aria-pressed="false"><strong>Đậm</strong></button>
+                <button id="italicTextButton" type="button" aria-pressed="false"><em>Nghiêng</em></button>
+              </div>
+              <label class="control-label">Kiểu chữ hoa / thường</label>
+              <div class="text-case-actions" aria-label="Chuyển kiểu chữ">
+                <button type="button" data-text-case="upper" title="Viết hoa toàn bộ chữ">CHỮ HOA</button>
+                <button type="button" data-text-case="title" title="Viết hoa chữ cái đầu mỗi từ">Chữ Đầu Từ</button>
+                <button type="button" data-text-case="lower" title="Viết thường toàn bộ chữ">chữ thường</button>
+              </div>
+            </div>
+            <div class="control-row font-size-row">
+              <label class="control-label" for="fontSizeInput">Cỡ chữ</label>
+              <div class="size-control"><button id="sizeDownButton" type="button" aria-label="Giảm cỡ chữ">−</button><input id="fontSizeInput" type="number" min="8" max="180" value="44"><span>pt</span><button id="sizeUpButton" type="button" aria-label="Tăng cỡ chữ">＋</button></div>
+            </div>
+            <label class="control-label font-picker-label">Font chữ tiếng Việt <span id="fontTargetLabel">cho nội dung chính</span></label>
+            <div id="fontOptions" class="font-options" role="group" aria-label="Danh sách font chữ, cuộn ngang để xem thêm"></div>
+            <div class="control-row color-row text-color-row">
+              <label class="control-label" for="textColorInput">Màu chữ</label>
+              <div class="color-control"><input id="textColorInput" type="color" value="#743f48"><span id="colorValue">#743F48</span></div>
+            </div>
+            <section class="text-outline-controls" aria-label="Viền quanh chữ">
+              <label class="check-line"><input id="textOutlineToggle" type="checkbox"><span>Viền chữ riêng, không cần khung viền</span></label>
+              <div class="control-row color-row">
+                <label class="control-label" for="textOutlineColorInput">Màu viền chữ</label>
+                <div class="color-control"><input id="textOutlineColorInput" type="color" value="#ffffff"><span id="textOutlineColorValue">#FFFFFF</span></div>
+              </div>
+              <div class="control-row position-row">
+                <label class="control-label" for="textOutlineWidthInput">Độ dày viền chữ <span id="textOutlineWidthValue">0,7 mm</span></label>
+                <input id="textOutlineWidthInput" type="range" min="0.1" max="3" step="0.1" value="0.7">
+              </div>
+            </section>
+          </div>
+          <div class="focus-tools focus-visual-tools" aria-label="Công cụ chỉnh khung và vị trí">
+            <h3 class="focus-tools-title">Khung và vị trí</h3>
+            <section class="appearance-controls" aria-labelledby="appearanceTitle">
+              <h4 id="appearanceTitle">Màu nền và khung viền</h4>
+              <div class="control-row color-row">
+                <label class="control-label" for="backgroundColorInput">Màu nền</label>
+                <div class="color-control"><input id="backgroundColorInput" type="color" value="#ffffff"><span id="backgroundColorValue">#FFFFFF</span></div>
+              </div>
+              <div class="control-row color-row">
+                <label class="control-label" for="frameColorInput">Màu khung viền</label>
+                <div class="color-control"><input id="frameColorInput" type="color" value="#c4965b"><span id="frameColorValue">#C4965B</span></div>
+              </div>
+              <div class="control-row position-row">
+                <label class="control-label" for="frameStrokeInput">Độ dày khung viền <span id="frameStrokeValue">0,7 mm</span></label>
+                <input id="frameStrokeInput" type="range" min="0" max="3" step="0.1" value="0.7">
+              </div>
+              <p id="frameControlNote" class="drag-hint">Nền trắng là mặc định để tiết kiệm mực.</p>
+            </section>
+            <div class="control-row position-row">
+              <label class="control-label" for="positionInput">Vị trí ngang <span id="positionHorizontalValue">50%</span></label>
+              <input id="positionInput" type="range" min="5" max="95" value="50">
+            </div>
+            <div class="control-row position-row">
+              <label class="control-label" for="positionVerticalInput">Vị trí dọc <span id="positionVerticalValue">50%</span></label>
+              <input id="positionVerticalInput" type="range" min="8" max="92" value="50">
+            </div>
+            <p class="drag-hint">Mẹo: kéo trực tiếp chữ trên mẫu để di chuyển.</p>
+            <div class="align-control" aria-label="Căn lề">
+              <button type="button" data-align="start">Căn trái</button>
+              <button type="button" data-align="middle" class="active">Căn giữa</button>
+              <button type="button" data-align="end">Căn phải</button>
+            </div>
+            <section class="brand-controls" aria-label="Logo trên mẫu">
+              <label class="check-line"><input id="logoToggle" type="checkbox" checked><span>Chèn logo Quý Sơn Flower</span></label>
+              <label class="check-line"><input id="exportLogoToggle" type="checkbox" checked><span>Giữ logo trong file in</span></label>
+              <label class="upload-logo" for="logoUpload">＋ Tải logo riêng lên</label>
+              <input id="logoUpload" class="visually-hidden" type="file" accept=".svg,.png,.jpg,.jpeg,image/svg+xml,image/png,image/jpeg">
+              <button id="removeLogoButton" class="text-button">Khôi phục logo Quý Sơn Flower</button>
+            </section>
+          </div>
+        </section>
+
+        <details class="tool-disclosure">
+          <summary>Thư viện khung viền <span id="frameCount">300 khung</span></summary>
+          <div class="disclosure-body">
+            <label class="upload-tile" for="frameUpload">＋ Tải ảnh khung lên <small>SVG, PNG, JPG · tối đa 8 MB</small></label>
+            <input id="frameUpload" class="visually-hidden" type="file" accept=".svg,.png,.jpg,.jpeg,image/svg+xml,image/png,image/jpeg">
+            <label class="control-label" for="svgCodeInput">Hoặc dán mã SVG khung viền</label>
+            <textarea id="svgCodeInput" class="code-input" rows="5" placeholder="<svg xmlns=&quot;http://www.w3.org/2000/svg&quot; viewBox=&quot;0 0 1000 430&quot;>...</svg>"></textarea>
+            <button id="saveSvgButton" class="button button-secondary">Lưu khung SVG</button>
+            <label class="frame-search" for="frameSearchInput"><span aria-hidden="true">⌕</span><input id="frameSearchInput" type="search" aria-label="Tìm khung theo tên, màu hoặc hình dáng" placeholder="Tìm khung theo tên, màu, hình dáng" autocomplete="off"></label>
+            <div class="frame-library-controls">
+              <label for="frameContentFilter">Nội dung<select id="frameContentFilter" aria-label="Lọc khung theo nội dung"></select></label>
+              <label for="frameColorFamilyFilter">Nhóm màu<select id="frameColorFamilyFilter" aria-label="Lọc khung theo nhóm màu"></select></label>
+              <label for="frameBgFilter">Tông nền gợi ý<select id="frameBgFilter" aria-label="Lọc khung theo tông nền gợi ý"></select></label>
+              <label for="frameBorderFilter">Màu viền<select id="frameBorderFilter" aria-label="Lọc khung theo màu viền"></select></label>
+              <label for="frameShapeFilter">Hình thù<select id="frameShapeFilter" aria-label="Lọc khung theo hình thù"></select></label>
+            </div>
+            <p class="frame-library-hint">Nền bên ngoài luôn để trắng. Lọc thư viện theo nội dung, tông màu gợi ý, màu viền hoặc hình dáng.</p>
+            <button id="manageFramePresetsButton" class="button button-light button-full" type="button">Quản lý mẫu có sẵn</button>
+            <section id="frameAdminPanel" class="frame-admin-panel" hidden aria-label="Quản lý mẫu khung viền">
+              <div class="admin-panel-heading">
+                <b>Quản lý mẫu khung viền</b>
+                <button id="lockAdminButton" class="text-button" type="button">Khóa quản trị</button>
+              </div>
+              <label for="adminFrameSelect">Mẫu cần chỉnh sửa</label>
+              <select id="adminFrameSelect" class="large-select"></select>
+              <label for="adminFrameName">Tên mẫu</label>
+              <input id="adminFrameName" class="large-select" type="text" maxlength="70">
+              <label for="adminFrameCategory">Dịp / danh mục</label>
+              <select id="adminFrameCategory" class="large-select"></select>
+              <label for="adminFrameShape">Kiểu khung</label>
+              <select id="adminFrameShape" class="large-select"></select>
+              <div class="admin-color-fields">
+                <label>Màu nền gợi ý<input id="adminFrameBg" type="color" value="#fffdf7"></label>
+                <label>Màu viền<input id="adminFrameBorder" type="color" value="#b88a45"></label>
+                <label>Màu chữ<input id="adminFrameInk" type="color" value="#654c30"></label>
+              </div>
+              <div class="admin-action-row">
+                <button id="newFramePresetButton" class="button button-light" type="button">＋ Tạo mẫu</button>
+                <button id="saveFramePresetButton" class="button button-secondary" type="button">Lưu thay đổi</button>
+                <button id="deleteFramePresetButton" class="button button-danger" type="button">Xóa mẫu</button>
+              </div>
+              <p class="frame-library-hint">Các thay đổi chỉ lưu trên trình duyệt và thiết bị này.</p>
+              <div id="pendingContributionList" class="pending-contribution-list"></div>
+            </section>
+            <div id="frameLibrary" class="asset-library"></div>
+          </div>
+        </details>
+
+        <details class="tool-disclosure">
+          <summary>Mẫu nền của tiệm <span id="templateCount">0 mẫu</span></summary>
+          <div class="disclosure-body">
+            <label class="upload-tile" for="templateUpload">＋ Tải mẫu banner lên <small>SVG, PNG, JPG · tối đa 8 MB</small></label>
+            <input id="templateUpload" class="visually-hidden" type="file" accept=".svg,.png,.jpg,.jpeg,image/svg+xml,image/png,image/jpeg">
+            <p class="frame-library-hint">Banner tải lên được đặt ở ô xem trước thứ tư; ba ô còn lại vẫn là mẫu tự tạo. Màu và độ dày tác động lên nét khung trang trí gốc, không tự vẽ viền bao ngoài. Ảnh rõ nét, có độ tương phản tốt giúp nhận diện chính xác hơn.</p>
+            <div class="template-options"><label class="check-line"><input id="templateToggle" type="checkbox" checked><span>Hiện hình gốc trong ô thứ tư</span></label><div id="templateLibrary" class="asset-library"></div></div>
+          </div>
+        </details>
+
+        <details class="tool-disclosure">
+          <summary>Tệp CorelDRAW · lưu bản gốc <span id="cdrCount">0 tệp</span></summary>
+          <div class="disclosure-body">
+            <label class="upload-tile" for="cdrUpload">＋ Lưu tệp CDR gốc <small>Giữ nguyên tệp để tải xuống sau · tối đa 50 MB</small></label>
+            <input id="cdrUpload" class="visually-hidden" type="file" accept=".cdr,application/octet-stream">
+            <p class="frame-library-hint">Muốn áp dụng mẫu CDR: mở tệp bằng CorelDRAW, xuất thành SVG (nét vector) hoặc PNG, rồi chọn tệp đã xuất ở nút bên dưới. Mẫu được đặt lên banner như một hình tổng thể, không chỉnh sửa riêng từng đối tượng. Tệp CDR gốc ở đây chỉ để lưu và tải xuống.</p>
+            <button id="cdrConvertedTemplateButton" class="button button-secondary button-full" type="button">Chọn SVG/PNG đã chuyển để áp dụng mẫu</button>
+            <div id="cdrLibrary" class="cdr-library"></div>
+          </div>
+        </details>
+
+        <details class="tool-disclosure">
+          <summary>Tải font riêng lên <span>TTF, OTF, WOFF hoặc WOFF2</span></summary>
+          <div class="disclosure-body">
+            <label class="upload-tile" for="fontUpload">＋ Chọn tệp font từ máy <small>Font được lưu trên trình duyệt này</small></label>
+            <input id="fontUpload" class="visually-hidden" type="file" accept=".ttf,.otf,.woff,.woff2,font/ttf,font/otf,font/woff,font/woff2">
+            <div id="customFontList" class="saved-font-list"></div>
+          </div>
+        </details>
+
+        <details class="tool-disclosure">
+          <summary>Nhờ AI gợi ý mẫu <span>Gemini · tùy chọn</span></summary>
+          <div class="disclosure-body ai-body">
+            <label class="control-label" for="occasionInput">Dịp / sự kiện</label>
+            <input id="occasionInput" class="large-select" type="text" placeholder="Ví dụ: Khai trương cửa hàng">
+            <label class="control-label" for="apiKeyInput">Khóa API Gemini</label>
+            <input id="apiKeyInput" class="large-select" type="password" placeholder="Dán khóa API tại đây" autocomplete="off">
+            <label class="check-line"><input id="rememberKey" type="checkbox"><span>Nhớ khóa trên thiết bị này</span></label>
+            <button id="aiGenerateButton" class="button button-secondary button-full">✦ Gợi ý thiết kế</button>
+            <button id="saveAiFrameButton" class="text-button">Lưu khung AI vào thư viện</button>
+            <p id="aiStatus" class="ai-status" role="status">Chưa nhập khóa? Bốn mẫu có sẵn vẫn sử dụng được.</p>
+            <div class="ai-extra-tool">
+              <h4>AI tìm mẫu có sẵn</h4>
+              <label class="control-label" for="aiSearchDescription">Mô tả mẫu cần tìm</label>
+              <textarea id="aiSearchDescription" class="large-textarea" rows="3" placeholder="Ví dụ: khung chữ nhật đôi màu vàng cho lễ khai trương"></textarea>
+              <button id="aiSearchButton" class="button button-light button-full" type="button">⌕ Tìm mẫu phù hợp</button>
+              <p id="aiSearchStatus" class="ai-status" role="status">AI đối chiếu tên, hình dáng, màu và danh mục; chỉ chọn mã mẫu có thật. Không phân tích hình ảnh mẫu, và sẽ dừng nếu không khớp đủ rõ.</p>
+            </div>
+            <div class="ai-extra-tool">
+              <h4>Vẽ khung vector theo mô tả</h4>
+              <label class="control-label" for="aiDrawDescription">Mô tả chi tiết</label>
+              <textarea id="aiDrawDescription" class="large-textarea" rows="3" placeholder="Mô tả hình dáng, độ dày nét, phong cách và màu sắc mong muốn"></textarea>
+              <button id="aiDrawButton" class="button button-secondary button-full" type="button">✦ Vẽ khung vector</button>
+              <p id="aiDrawStatus" class="ai-status" role="status">Tạo khung SVG vector có thể chỉnh tiếp; hãy xem lại mẫu trước khi in.</p>
+            </div>
+            <p class="model-note">Mô hình: <code>gemini-3.5-flash-lite</code></p>
+          </div>
+        </details>
+
+        <details id="contributeSample" class="tool-disclosure">
+          <summary>Đóng góp mẫu <span>Không cần mật khẩu</span></summary>
+          <div class="disclosure-body">
+            <form id="contributionForm" class="contribution-form">
+              <label class="control-label" for="contributionName">Tên mẫu</label>
+              <input id="contributionName" class="large-select" type="text" maxlength="70" required placeholder="Đặt tên dễ nhận biết">
+              <label class="control-label" for="contributionCategory">Dịp / danh mục</label>
+              <select id="contributionCategory" class="large-select"></select>
+              <label class="control-label" for="contributionDescription">Mô tả (không bắt buộc)</label>
+              <textarea id="contributionDescription" class="large-textarea" rows="3" maxlength="500" placeholder="Mẫu dùng cho dịp nào?"></textarea>
+              <label class="control-label" for="contributionFile">Tệp mẫu</label>
+              <input id="contributionFile" type="file" accept=".svg,.png,.jpg,.jpeg,image/svg+xml,image/png,image/jpeg" required>
+              <button class="button button-secondary button-full" type="submit">Gửi mẫu đóng góp</button>
+            </form>
+            <p id="contributionStatus" class="frame-library-hint" role="status">Ở chế độ Live Server tĩnh, mẫu chỉ lưu trên trình duyệt này; không tự đồng bộ hoặc gửi Gmail.</p>
+            <a id="contributionMailLink" class="text-button" hidden target="_blank" rel="noopener">Mở email để báo admin thủ công</a>
+          </div>
+        </details>
+      </aside>
+    </div>
+  </main>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <div id="adminGateModal" class="modal-backdrop" hidden>
+    <section class="export-dialog admin-gate-dialog" role="dialog" aria-modal="true" aria-labelledby="adminGateTitle">
+      <button id="closeAdminGate" class="modal-close" type="button" aria-label="Đóng">×</button>
+      <p class="eyebrow">QUẢN TRỊ MẪU</p>
+      <h2 id="adminGateTitle">Nhập mật khẩu quản trị</h2>
+      <p id="adminGateDescription" class="dialog-description">Mật khẩu chỉ khóa giao diện trên trình duyệt này, không bảo vệ dữ liệu khỏi người biết dùng công cụ lập trình.</p>
+      <form id="adminGateForm">
+        <label class="control-label" for="adminPasswordInput">Mật khẩu</label>
+        <input id="adminPasswordInput" class="large-select" type="password" autocomplete="current-password" required>
+        <div id="adminConfirmRow">
+          <label class="control-label" for="adminPasswordConfirm">Nhập lại mật khẩu</label>
+          <input id="adminPasswordConfirm" class="large-select" type="password" autocomplete="new-password">
+        </div>
+        <button id="adminGateSubmit" class="button button-primary button-full" type="submit">Mở quản lý mẫu</button>
+      </form>
+      <p id="adminGateStatus" class="ai-status" role="status"></p>
+    </section>
+  </div>
+  <div id="exportModal" class="modal-backdrop" hidden>
+    <section class="export-dialog" role="dialog" aria-modal="true" aria-labelledby="exportTitle">
+      <button id="closeExportModal" class="modal-close" aria-label="Đóng">×</button>
+      <div class="dialog-icon">↓</div>
+      <p class="eyebrow">SẴN SÀNG MANG ĐI IN</p>
+      <h2 id="exportTitle">Tải thiết kế về máy</h2>
+      <p class="dialog-description">Kích thước: <b id="exportSizeLabel">35 × 15 cm</b></p>
+      <div class="print-paper-picker">
+        <label for="printPaperSelect">Khổ giấy dự kiến khi in</label>
+        <select id="printPaperSelect" class="large-select">
+          <option value="roll-21x90">Cuộn 21 × 90 cm</option>
+          <option value="a4">A4 · 21 × 29,7 cm</option>
+          <option value="a3" selected>A3 · 29,7 × 42 cm</option>
+          <option value="custom">Tùy chọn kích thước</option>
+        </select>
+        <div id="customPaperSize" class="print-custom-size" hidden>
+          <label for="customPaperWidth">Rộng giấy (cm)</label>
+          <input id="customPaperWidth" type="number" min="0.1" max="1000" step="0.1" inputmode="decimal">
+          <label for="customPaperHeight">Dài giấy (cm)</label>
+          <input id="customPaperHeight" type="number" min="0.1" max="1000" step="0.1" inputmode="decimal">
+        </div>
+        <p id="printPaperStatus" class="print-paper-status" role="status" aria-live="polite"></p>
+      </div>
+      <button class="export-option" data-export="svg"><span class="file-icon">SVG</span><span><b>Ảnh vector SVG</b><small>Mở và chỉnh tiếp trong CorelDRAW</small></span><span>›</span></button>
+      <button class="export-option" data-export="png"><span class="file-icon png">PNG</span><span><b>Ảnh PNG 300 DPI</b><small>Ảnh độ nét cao để in nhanh</small></span><span>›</span></button>
+      <p class="dialog-footnote">Khổ giấy chỉ dùng để kiểm tra có vừa hay không, không làm thay đổi kích thước mẫu. Khi in, chọn “Kích thước thực” hoặc tỉ lệ 100%, không chọn “Vừa trang”. Chrome / Edge có thể chọn Desktop làm nơi lưu.</p>
+    </section>
+  </div>
+  <script src="app.js"></script>
+</body>
+</html>
